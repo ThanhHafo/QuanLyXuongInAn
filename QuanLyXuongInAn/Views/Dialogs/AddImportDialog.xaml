@@ -1,0 +1,48 @@
+﻿<Window x:Class="QuanLyXuongInAn.Views.AddImportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Thêm chi phí" Height="700" Width="900"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Bảng nhập -->
+        <DataGrid x:Name="dgImportItems" AutoGenerateColumns="False" CanUserAddRows="True" Margin="0,0,0,10"
+                  Style="{StaticResource EditableDataGrid}"
+                  ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}"
+                  RowStyle="{StaticResource ModernDataGridRow}"
+                  CellStyle="{StaticResource EditableDataGridCell}">
+            <DataGrid.Columns>
+                <DataGridComboBoxColumn Header="Chi phí" SelectedValueBinding="{Binding VatLieuId}" 
+                                        SelectedValuePath="Id" DisplayMemberPath="TenHienThi"
+                                        Width="200" />
+                <DataGridTextColumn Header="Số lượng" Binding="{Binding SoLuong}" Width="100"/>
+                <DataGridTextColumn Header="Tổng tiền" Binding="{Binding TongTien}" Width="150"/>
+                <DataGridTextColumn Header="Ghi chú" Binding="{Binding GhiChu}" Width="200"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Date Picker for NgayNhap -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,10">
+            <TextBlock Text="Ngày nhập:" VerticalAlignment="Center" Width="80" Style="{StaticResource ModernLabel}" />
+            <DatePicker x:Name="dpNgayNhap"
+            SelectedDate="{Binding NgayNhap, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:dd/MM/yyyy}}"
+            SelectedDateFormat="Short"
+            Language="vi-VN"
+            Style="{StaticResource ModernDatePicker}"
+            Width="200"
+            HorizontalAlignment="Left"/>
+        </StackPanel>
+
+        <!-- Nút bấm -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Lưu" Width="100" Margin="5" Click="BtnSave_Click" Style="{StaticResource PrimaryButton}"/>
+            <Button Content="Hủy" Width="100" Margin="5" Click="BtnCancel_Click" Style="{StaticResource SecondaryButton}"/>
+        </StackPanel>
+    </Grid>
+</Window>

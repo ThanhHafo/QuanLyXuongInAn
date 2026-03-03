@@ -1,0 +1,87 @@
+﻿<Window x:Class="QuanLyXuongInAn.Views.EditCustomerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sửa thông tin khách hàng" 
+        Height="400" 
+        Width="400"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="Auto"/>
+            <!-- Tên -->
+            <RowDefinition Height="Auto"/>
+            <!-- Địa chỉ -->
+            <RowDefinition Height="Auto"/>
+            <!-- Số điện thoại -->
+            <RowDefinition Height="*"/>
+            <!-- Spacer -->
+            <RowDefinition Height="Auto"/>
+            <!-- Buttons -->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100"/>
+            <!-- Label column -->
+            <ColumnDefinition Width="*"/>
+            <!-- Input column -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                   Text="SỬA THÔNG TIN KHÁCH HÀNG"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource DarkGrayBrush}"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+        <!-- Tên -->
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Text="Tên"
+                   Style="{StaticResource ModernLabel}"
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,10"/>
+        <TextBox x:Name="txtTen" 
+                 Grid.Row="1" Grid.Column="1"
+                 Style="{StaticResource ModernTextBox}"
+                 Margin="0,0,0,10"/>
+
+        <!-- Địa chỉ -->
+        <TextBlock Grid.Row="2" Grid.Column="0"
+                   Text="Địa chỉ"
+                   Style="{StaticResource ModernLabel}"
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,10"/>
+        <TextBox x:Name="txtDiaChi"
+                 Grid.Row="2" Grid.Column="1"
+                 Style="{StaticResource ModernTextBox}"
+                 Margin="0,0,0,10"/>
+
+        <!-- Số điện thoại -->
+        <TextBlock Grid.Row="3" Grid.Column="0"
+                   Text="Số điện thoại"
+                   Style="{StaticResource ModernLabel}"
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,10"/>
+        <TextBox x:Name="txtSDT"
+                 Grid.Row="3" Grid.Column="1"
+                 Style="{StaticResource ModernTextBox}"
+                 Margin="0,0,0,20"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="5" Grid.ColumnSpan="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Content="Lưu"
+                    Width="100"
+                    Style="{StaticResource PrimaryButton}"
+                    Margin="0,0,10,0"
+                    Click="BtnSave_Click"/>
+            <Button Content="Hủy"
+                    Width="100"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,79 @@
+﻿<Window x:Class="QuanLyXuongInAn.Views.Dialogs.AddSalaryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding Titles}" 
+        Height="300" 
+        Width="390"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Header -->
+            <RowDefinition Height="Auto"/>
+            <!-- Lương cơ bản -->
+            <RowDefinition Height="Auto"/>
+            <!-- Ngày áp dụng -->
+            <RowDefinition Height="*"/>
+            <!-- Spacer -->
+            <RowDefinition Height="Auto"/>
+            <!-- Buttons -->
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="161"/>
+            <!-- Label column -->
+            <ColumnDefinition/>
+            <!-- Input column -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
+                   Text="THÊM LƯƠNG NHÂN VIÊN"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource DarkGrayBrush}"
+                   HorizontalAlignment="Left"
+                   Margin="37,0,0,15" Width="226"/>
+
+        <!-- Lương cơ bản -->
+        <TextBlock Grid.Row="1" Grid.Column="0"
+               Text="Lương cơ bản (VNĐ/giờ):"
+               Style="{StaticResource ModernLabel}"
+               VerticalAlignment="Center"
+               Margin="0,0,10,10" Height="18"/>
+        <TextBox x:Name="txtLuongCoBan"
+                 Grid.Row="1" Grid.Column="1"
+                 Text="{Binding LuongCoBan, UpdateSourceTrigger=PropertyChanged}"
+                 Padding="10"
+                 Margin="0,0,0,10"/>
+
+        <!-- Ngày áp dụng -->
+        <TextBlock Grid.Row="2" Grid.Column="0"
+               Text="Ngày áp dụng:"
+               Style="{StaticResource ModernLabel}"
+               VerticalAlignment="Center"
+               Margin="0,0,10,10" Height="17"/>
+        <DatePicker x:Name="dpNgayApDung"
+                    Grid.Row="2" Grid.Column="1"
+                    SelectedDate="{Binding NgayApDung, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:dd/MM/yyyy}}"
+                    SelectedDateFormat="Short"
+                    Language="vi-VN"
+                    Style="{StaticResource ModernDatePicker}"
+                    Margin="0,0,0,15"/>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Left" Grid.Column="1" Margin="7,37,0,0" Width="170">
+            <Button Content="Lưu"
+                    Width="80"
+                    Style="{StaticResource PrimaryButton}"
+                    Margin="0,0,10,0"
+                    Click="BtnOk_Click"/>
+            <Button Content="Đóng"
+                    Width="80"
+                    Style="{StaticResource SecondaryButton}"
+                    Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

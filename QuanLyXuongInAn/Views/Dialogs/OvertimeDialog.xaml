@@ -1,0 +1,17 @@
+﻿<Window x:Class="QuanLyXuongInAn.Views.Dialogs.OvertimeDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nhập thông tin tăng ca" Height="330" Width="400" ResizeMode="NoResize" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="10">
+        <Label Content="Số giờ tăng ca:" FontWeight="Bold" />
+        <TextBox x:Name="txtSoGio" Text="{Binding SoGio}" PreviewTextInput="TextBox_PreviewTextInput" TextChanged="TextBox_TextChanged" />
+        <Label Content="Hệ số:" FontWeight="Bold"/>
+        <TextBox x:Name="txtHeSo" Text="{Binding HeSo}" PreviewTextInput="TextBox_PreviewTextInput" TextChanged="TextBox_TextChanged" />
+        <Label Content="Ghi chú:" FontWeight="Bold"/>
+        <TextBox x:Name="txtGhiChu" TextWrapping="Wrap" Height="80" Text="{Binding GhiChu}" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Lưu" Width="80" Margin="5" Click="BtnOk_Click" Style="{StaticResource PrimaryButton}" />
+            <Button Content="Đóng" Width="80" Margin="5" Click="BtnCancel_Click" Style="{StaticResource SecondaryButton}" />
+        </StackPanel>
+    </StackPanel>
+</Window>

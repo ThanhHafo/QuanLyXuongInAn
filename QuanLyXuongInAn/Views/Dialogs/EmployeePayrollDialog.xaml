@@ -1,0 +1,160 @@
+﻿<Window x:Class="QuanLyXuongInAn.Views.Dialogs.EmployeePayrollDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:QuanLyXuongInAn.Converters"
+        Title="Tổng hợp lương nhân viên" Height="750" Width="900" ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        Background="#F7F9FB">
+    <Window.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </Window.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="15">
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold" Foreground="#34495E" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cbViewMode" Grid.Column="1" Width="150" Style="{StaticResource ModernComboBox}" 
+                          SelectedIndex="{Binding ViewModeIndex, Mode=TwoWay}" SelectionChanged="CbViewMode_SelectionChanged">
+                    <ComboBoxItem Content="Tóm tắt"/>
+                    <ComboBoxItem Content="Chi tiết"/>
+                </ComboBox>
+            </Grid>
+
+            <!-- Summary View (DataGrid) -->
+            <DataGrid x:Name="dgSummary" Visibility="{Binding IsSummaryView, Converter={StaticResource BooleanToVisibilityConverter}}"
+                      AutoGenerateColumns="False" Style="{StaticResource ModernDataGrid}" 
+                      ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}"
+                      RowStyle="{StaticResource ModernDataGridRow}"
+                      CellStyle="{StaticResource EditableDataGridCell}"
+                      IsReadOnly="True" GridLinesVisibility="None" Background="Transparent"
+                      ItemsSource="{Binding EmployeeSummaries}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Tên nhân viên" Binding="{Binding EmployeeName}" Width="*"/>
+                    <DataGridTextColumn Header="Ngày đi làm" Binding="{Binding WorkDaysCount}" Width="Auto"/>
+                    <DataGridTextColumn Header="Ngày đi trễ" Binding="{Binding LateDaysCount}" Width="Auto"/>
+                    <DataGridTextColumn Header="Ngày về sớm" Binding="{Binding EarlyLeaveDaysCount}" Width="Auto"/>
+                    <DataGridTextColumn Header="Ngày tăng ca" Binding="{Binding OvertimeDaysCount}" Width="Auto"/>
+                    <DataGridTextColumn Header="Tổng giờ làm" Binding="{Binding TotalWorkHours, StringFormat={}{0:N2} giờ}" Width="Auto"/>
+                    <DataGridTextColumn Header="Tổng lương" Binding="{Binding TotalSalary, StringFormat={}{0:N0} VNĐ}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Detailed View -->
+            <ItemsControl ItemsSource="{Binding EmployeeSummaries}" Visibility="{Binding IsDetailedView, Converter={StaticResource BooleanToVisibilityConverter}}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White" CornerRadius="10" Padding="15" Margin="0,0,0,15" 
+                                BorderBrush="#DCE3EA" BorderThickness="1">
+                            <StackPanel>
+                                <!-- Employee Header -->
+                                <TextBlock Text="{Binding EmployeeName}" FontSize="20" FontWeight="Bold"
+                                           Foreground="#2C3E50" Margin="0,0,0,20"
+                                           TextAlignment="Center"/>
+
+                                <!-- Summary Card -->
+                                <TextBlock Text="Tóm tắt" FontSize="18" FontWeight="Bold"
+                                           Foreground="#34495E" Margin="0,0,0,15"/>
+
+                                <UniformGrid Columns="2" Rows="2" Margin="0,0,0,15">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Ngày công chuẩn: " FontSize="15" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding WorkDaysCount}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource GreenBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Đi trễ: " FontSize="15" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding LateDaysCount}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource YellowBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Về sớm: " FontSize="15" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding EarlyLeaveDaysCount}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource OrangeBrush}"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="Tăng ca: " FontSize="15" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding OvertimeDaysCount}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryBlueBrush}"/>
+                                    </StackPanel>
+                                </UniformGrid>
+
+                                <!-- Details Card -->
+                                <TextBlock Text="Chi tiết ngày" FontSize="18" FontWeight="Bold"
+                                           Foreground="#34495E" Margin="0,0,0,15"/>
+
+                                <StackPanel Margin="0,0,0,15">
+                                    <TextBlock Text="Ngày đi làm chuẩn:" FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding WorkDays}" TextWrapping="Wrap" FontSize="15"
+                                               Foreground="{StaticResource GreenBrush}" Margin="10,0,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,15">
+                                    <TextBlock Text="Ngày đi trễ:" FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding LateDays}" TextWrapping="Wrap" FontSize="15"
+                                               Foreground="{StaticResource YellowBrush}" Margin="10,0,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,15">
+                                    <TextBlock Text="Ngày về sớm:" FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding EarlyLeaveDays}" TextWrapping="Wrap" FontSize="15"
+                                               Foreground="{StaticResource OrangeBrush}" Margin="10,0,0,0"/>
+                                </StackPanel>
+
+                                <StackPanel Margin="0,0,0,0">
+                                    <TextBlock Text="Ngày tăng ca:" FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding OvertimeDays}" TextWrapping="Wrap" FontSize="15"
+                                               Foreground="{StaticResource PrimaryBlueBrush}" Margin="10,0,0,0"/>
+                                </StackPanel>
+
+                                <!-- Salary Card -->
+                                <TextBlock Text="Tổng kết lương" FontSize="18" FontWeight="Bold"
+                                           Foreground="#34495E" Margin="0,0,0,15"/>
+
+                                <TextBlock Text="Mức lương cơ bản trong kỳ:" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                                <ItemsControl ItemsSource="{Binding SalaryPeriods}" Margin="10,0,0,15">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" FontSize="15" Foreground="#2C3E50"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Tiền lương đi làm: " FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding BaseSalary, StringFormat={}{0:N0} VNĐ}" 
+                                               FontSize="16" FontWeight="Bold" Foreground="{StaticResource GreenBrush}"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Tiền tăng ca: " FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding OvertimeSalary, StringFormat={}{0:N0} VNĐ}" 
+                                               FontSize="16" FontWeight="Bold" Foreground="{StaticResource PrimaryBlueBrush}"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Trừ tiền đi trễ: " FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding LatePenalty, StringFormat={}{0:N0} VNĐ}" 
+                                               FontSize="16" FontWeight="Bold" Foreground="{StaticResource YellowBrush}"/>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="Trừ tiền về sớm: " FontSize="15" FontWeight="SemiBold"/>
+                                    <TextBlock Text="{Binding EarlyLeavePenalty, StringFormat={}{0:N0} VNĐ}" 
+                                               FontSize="16" FontWeight="Bold" Foreground="{StaticResource OrangeBrush}"/>
+                                </StackPanel>
+
+                                <Separator Margin="0,15,0,0"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                    <TextBlock Text="TỔNG LƯƠNG: " FontSize="18" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding TotalSalary, StringFormat={}{0:N0} VNĐ}" 
+                                               FontSize="18" FontWeight="Bold" Foreground="#2C3E50"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Button Content="Đóng" Width="75" HorizontalAlignment="Right" Margin="0,20,0,0" Click="BtnClose_Click"
+                    Style="{StaticResource SecondaryButton}"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

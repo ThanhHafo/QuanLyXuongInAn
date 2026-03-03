@@ -1,0 +1,66 @@
+﻿<Window x:Class="QuanLyXuongInAn.Views.Dialogs.EditStateDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Thay Đổi Trạng Thái Đơn Hàng" 
+        Height="350" 
+        Width="400" 
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource LightGrayBrush}">
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" 
+                   Text="THAY ĐỔI TRẠNG THÁI ĐƠN HÀNG" 
+                   FontSize="20" 
+                   FontWeight="Bold" 
+                   Foreground="#2C3E50"
+                   Margin="0,0,0,20"/>
+
+        <!-- Order Status Selection -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,20">
+            <TextBlock Text="Chọn trạng thái mới:" 
+                       FontSize="14" 
+                       FontWeight="SemiBold" 
+                       Foreground="#34495E"/>
+            <ComboBox x:Name="cbTinhTrang" 
+                      Width="300" 
+                      Margin="0,10,0,0"
+                      Style="{StaticResource ModernComboBox}">
+                <ComboBoxItem>Đang xử lý</ComboBoxItem>
+                <ComboBoxItem>Đã hoàn thành</ComboBoxItem>
+                <ComboBoxItem>Đã hủy</ComboBoxItem>
+                <ComboBoxItem>Giao thiếu</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Current Status Display -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,20">
+            <TextBlock Text="Trạng thái hiện tại:" 
+                       FontSize="14" 
+                       FontWeight="SemiBold" 
+                       Foreground="#34495E"/>
+            <TextBlock x:Name="tbCurrentState" 
+                       FontSize="14" 
+                       Foreground="#34495E"/>
+        </StackPanel>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="❌ HỦY BỎ" 
+                    Style="{StaticResource SecondaryButton}"
+                    Click="BtnCancel_Click" 
+                    Margin="0,0,15,0" 
+                    MinWidth="100"/>
+            <Button Content="💾 LƯU THAY ĐỔI" 
+                    Style="{StaticResource PrimaryButton}" 
+                    Click="BtnSave_Click" 
+                    MinWidth="120"/>
+        </StackPanel>
+    </Grid>
+</Window>

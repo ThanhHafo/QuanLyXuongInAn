@@ -1,0 +1,69 @@
+﻿<Window x:Class="QuanLyXuongInAn.Views.Dialogs.EditMaterialDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Chỉnh sửa vật liệu" Height="280" Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource LightGrayBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="Chỉnh sửa thông tin chi phí" 
+                   FontSize="18" FontWeight="SemiBold" Foreground="#34495E" 
+                   Margin="0,0,0,15"/>
+
+        <!-- Form Fields -->
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Tên sản phẩm -->
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Tên chi phí:" 
+                       Style="{StaticResource ModernLabel}" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtTenSanPham" Grid.Row="0" Grid.Column="1" 
+                     Style="{StaticResource ModernTextBox}" Tag="Nhập tên vật liệu" 
+                     Margin="10,0,0,10"/>
+
+            <!-- Đơn vị -->
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Đơn vị:" 
+                       Style="{StaticResource ModernLabel}" VerticalAlignment="Center"/>
+            <ComboBox x:Name="cbDonVi" Grid.Row="1" Grid.Column="1" 
+                      Style="{StaticResource ModernComboBox}" Width="250" SelectedIndex="0" 
+                      Margin="10,0,0,0">
+                <ComboBoxItem Content="Kg"/>
+                <ComboBoxItem Content="g"/>
+                <ComboBoxItem Content="l"/>
+                <ComboBoxItem Content="ml"/>
+                <ComboBoxItem Content="Cái"/>
+                <ComboBoxItem Content="Hộp"/>
+                <ComboBoxItem Content="Cuộn"/>
+                <ComboBoxItem Content="Tập"/>
+                <ComboBoxItem Content="Ram"/>
+                <ComboBoxItem Content="Thùng"/>
+                <ComboBoxItem Content="Chai"/>
+                <ComboBoxItem Content="Túi"/>
+                <ComboBoxItem Content="Tờ"/>
+                <ComboBoxItem Content="Tấm"/>
+            </ComboBox>
+        </Grid>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <Button Content="Hủy" Width="100" Style="{StaticResource SecondaryButton}" 
+                    Click="BtnCancel_Click" Margin="0,0,10,0"/>
+            <Button Content="Lưu" Width="100" Style="{StaticResource PrimaryButton}" 
+                    Click="BtnSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
